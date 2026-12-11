@@ -30,7 +30,7 @@ class Events_Controller extends WP_REST_Controller {
 	}
 
 	#[\Override]
-	public function get_items_permission_check( $request ) {
+	public function get_items_permissions_check( $request ) {
 		return current_user_can( 'read' );
 	}
 
