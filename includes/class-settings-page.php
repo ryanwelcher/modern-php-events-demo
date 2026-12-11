@@ -26,12 +26,16 @@ class Settings_Page {
 	}
 
 	public function sanitize( $input ) {
-		$settings = Settings::from_option();
+		$current = Settings::from_option();
 
-		$settings->per_page  = absint( $input['per_page'] ?? 10 );
-		$settings->show_past = ! empty( $input['show_past'] );
+		// Rebuild the whole thing. Add a fourth property and this breaks.
+		$updated = new Settings(
+			per_page:    absint( $input['per_page'] ?? 10 ),
+			show_past:   ! empty( $input['show_past'] ),
+			date_format: $current->date_format,
+		);
 
-		return $settings->to_array();
+		return $updated->to_array();
 	}
 
 	public function render() {

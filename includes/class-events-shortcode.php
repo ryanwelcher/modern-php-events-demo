@@ -14,11 +14,10 @@ class Events_Shortcode {
 	public function render( $atts ) {
 		$atts = shortcode_atts( array( 'archive' => 'no' ), $atts, 'all_events' );
 
-		if ( 'yes' === $atts['archive'] ) {
-			$this->settings->per_page = 50; // "just for the archive"
-		}
+		// Settings is readonly now, so "just for the archive" gets its own variable.
+		$per_page = 'yes' === $atts['archive'] ? 50 : $this->settings->per_page;
 
-		$events = $this->repository->upcoming( $this->settings->per_page, $this->settings->show_past );
+		$events = $this->repository->upcoming( $per_page, $this->settings->show_past );
 
 		// Never declared anywhere.
 		$this->last_count = count( $events );

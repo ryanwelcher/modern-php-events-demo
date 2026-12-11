@@ -1,7 +1,7 @@
 <?php
 namespace Events;
 
-class Settings {
+final readonly class Settings {
 
 	public function __construct(
 		public int $per_page,
@@ -9,7 +9,7 @@ class Settings {
 		public string $date_format,
 	) {}
 
-	public static function from_option() {
+	public static function from_option(): self {
 		$o = get_option( 'events_settings', array() );
 
 		return new self(
@@ -19,7 +19,7 @@ class Settings {
 		);
 	}
 
-	public function to_array() {
+	public function to_array(): array {
 		return array(
 			'per_page'    => $this->per_page,
 			'show_past'   => $this->show_past,
