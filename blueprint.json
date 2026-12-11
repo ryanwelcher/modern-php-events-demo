@@ -1,0 +1,34 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/all-events/",
+	"preferredVersions": {
+		"php": "8.5",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "defineWpConfigConsts",
+			"consts": {
+				"WP_DEBUG": true,
+				"WP_DEBUG_DISPLAY": true
+			}
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"permalink_structure": "/%postname%/"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "events/events.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire '/wordpress/wp-load.php';\n\n$events = array(\n\tarray( 'WordCamp Demo Day', 'upcoming', '+14 days', '+14 days 8 hours', 200 ),\n\tarray( 'Modern PHP Meetup', 'live', '-1 hour', '+2 hours', 40 ),\n\tarray( 'Last Year\\'s Contributor Day', 'past', '-1 year', '-1 year +8 hours', 120 ),\n\tarray( 'Typo Night', 'upcomming', '+30 days', '+30 days 3 hours', 25 ),\n);\n\nforeach ( $events as $e ) {\n\twp_insert_post( array(\n\t\t'post_type'    => 'event',\n\t\t'post_status'  => 'publish',\n\t\t'post_title'   => $e[0],\n\t\t'post_content' => 'Sample event for the Modern PHP talk demo.',\n\t\t'post_author'  => 1,\n\t\t'meta_input'   => array(\n\t\t\t'_event_status'   => $e[1],\n\t\t\t'_event_start'    => gmdate( 'Y-m-d\\TH:i', strtotime( $e[2] ) ),\n\t\t\t'_event_end'      => gmdate( 'Y-m-d\\TH:i', strtotime( $e[3] ) ),\n\t\t\t'_event_capacity' => $e[4],\n\t\t\t'_event_summary'  => 'A sample event.',\n\t\t),\n\t) );\n}\n\nwp_insert_post( array(\n\t'post_type'    => 'page',\n\t'post_status'  => 'publish',\n\t'post_title'   => 'All Events',\n\t'post_name'    => 'all-events',\n\t'post_content' => \"<!-- wp:shortcode -->\\n[all_events]\\n<!-- /wp:shortcode -->\\n\\n<!-- wp:shortcode -->\\n[events_widget]\\n<!-- /wp:shortcode -->\",\n) );\n\nflush_rewrite_rules();\n"
+		},
+		{
+			"step": "login"
+		}
+	]
+}
