@@ -71,14 +71,8 @@ class Events_Plugin {
 			return $content;
 		}
 
-		$author_name = '';
-		$post        = get_post( $post_id );
-		if ( $post ) {
-			$author = get_user_by( 'id', $post->post_author );
-			if ( $author ) {
-				$author_name = $author->display_name;
-			}
-		}
+		// get_user_by() returns false, not null, so ?: null keeps ?-> happy.
+		$author_name = ( get_user_by( 'id', get_post( $post_id )?->post_author ) ?: null )?->display_name ?? '';
 
 		if ( $this->debug && $this->logger ) {
 			$this->logger->log( 'Rendered event ' . $post_id );
@@ -88,9 +82,9 @@ class Events_Plugin {
 	}
 
 	public static function maybe_show_notice() {
-		$screen = get_current_screen();
+		$screen_id = get_current_screen()?->id ?? '';
 
-		if ( ! $screen || false === strpos( $screen->id, Event::SLUG ) || get_option( 'events_settings' ) ) {
+		if ( ! str_contains( $screen_id, Event::SLUG ) || get_option( 'events_settings' ) ) {
 			return;
 		}
 
