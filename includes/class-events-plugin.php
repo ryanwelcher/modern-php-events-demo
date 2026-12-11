@@ -12,15 +12,18 @@ class Events_Plugin {
 		private bool $cache_enabled = true,
 		private bool $debug = false,
 	) {
-		add_action( 'init', array( $this, 'register_post_type' ) );
-		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
-		add_filter( 'the_content', array( $this, 'append_event_details' ) );
-		add_filter( 'events_slug', 'sanitize_title' );
-		add_action( 'admin_notices', array( __CLASS__, 'maybe_show_notice' ) );
-		add_action( 'widgets_init', array( $this, 'register_widget' ) );
+		add_action( 'init', $this->register_post_type( ... ) );
+		add_action( 'rest_api_init', $this->register_routes( ... ) );
+		add_action( 'admin_notices', self::maybe_show_notice( ... ) );
+		add_action( 'widgets_init', $this->register_widget( ... ) );
+		add_filter( 'events_slug', sanitize_title( ... ) );
+
+		// Caveat: this is a closure now, so other plugins and themes can't
+		// remove_filter() it. Keep the array form for hooks people need to unhook.
+		add_filter( 'the_content', $this->append_event_details( ... ) );
 
 		// Demo only: lets the legacy widget render on a page in a block theme.
-		add_shortcode( 'events_widget', array( $this, 'render_widget_shortcode' ) );
+		add_shortcode( 'events_widget', $this->render_widget_shortcode( ... ) );
 
 		$this->settings = Settings::from_option();
 
