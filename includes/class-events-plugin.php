@@ -6,8 +6,8 @@ class Events_Plugin {
 	public Settings $settings;
 
 	public function __construct(
-		private Event_Repository $repository,
-		private Event_Renderer $renderer,
+		private Event_Repository $repository = new WP_Event_Repository(),
+		private Event_Renderer $renderer = new Template_Renderer(),
 		private ?Logger $logger = null,
 		private bool $cache_enabled = true,
 		private bool $debug = false,

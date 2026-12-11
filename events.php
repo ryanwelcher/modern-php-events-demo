@@ -4,7 +4,7 @@
  * Description:       Demo plugin for the talk "10 Modern PHP Solutions to WordPress Problems". Each git tag is one stage of the talk.
  * Version:           0.1.0
  * Requires at least: 6.5
- * Requires PHP:      8.0
+ * Requires PHP:      8.1
  * Author:            Ryan Welcher
  * License:           GPL-2.0-or-later
  * Text Domain:       events
@@ -30,12 +30,5 @@ require_once __DIR__ . '/includes/class-events-shortcode.php';
 require_once __DIR__ . '/includes/class-events-widget.php';
 require_once __DIR__ . '/includes/class-events-plugin.php';
 
-$repo     = new WP_Event_Repository();
-$renderer = new Template_Renderer();
-
-// The call site reads like documentation.
-new Events_Plugin(
-	repository: $repo,
-	renderer:   $renderer,
-	debug:      WP_DEBUG,
-);
+// In production the defaults kick in, and there's no wiring anywhere.
+new Events_Plugin( debug: WP_DEBUG );
