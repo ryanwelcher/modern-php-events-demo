@@ -19,6 +19,12 @@ final readonly class Settings {
 		);
 	}
 
+	// One method replaces every wither, and it never changes as the class grows.
+	// It lives inside the class because readonly properties are protected(set).
+	public function with( array $changes ): static {
+		return clone( $this, $changes );
+	}
+
 	public function to_array(): array {
 		return array(
 			'per_page'    => $this->per_page,

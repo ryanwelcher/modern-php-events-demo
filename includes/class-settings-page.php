@@ -26,13 +26,11 @@ class Settings_Page {
 	}
 
 	public function sanitize( $input ) {
-		$current = Settings::from_option();
-
-		// Rebuild the whole thing. Add a fourth property and this breaks.
-		$updated = new Settings(
-			per_page:    absint( $input['per_page'] ?? 10 ),
-			show_past:   ! empty( $input['show_past'] ),
-			date_format: $current->date_format,
+		$updated = Settings::from_option()->with(
+			array(
+				'per_page'  => absint( $input['per_page'] ?? 10 ),
+				'show_past' => ! empty( $input['show_past'] ),
+			)
 		);
 
 		return $updated->to_array();
