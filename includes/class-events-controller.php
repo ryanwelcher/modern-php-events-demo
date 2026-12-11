@@ -13,6 +13,7 @@ class Events_Controller extends WP_REST_Controller {
 		$this->rest_base = 'events';
 	}
 
+	#[\Override]
 	public function register_routes() {
 		register_rest_route(
 			$this->namespace,
@@ -28,11 +29,12 @@ class Events_Controller extends WP_REST_Controller {
 		);
 	}
 
-	// Typo. This method is never called by anything.
+	#[\Override]
 	public function get_items_permission_check( $request ) {
 		return current_user_can( 'read' );
 	}
 
+	#[\Override]
 	public function get_items( $request ) {
 		$settings = Settings::from_option();
 		$data     = array();
@@ -44,6 +46,7 @@ class Events_Controller extends WP_REST_Controller {
 		return rest_ensure_response( $data );
 	}
 
+	#[\Override]
 	public function prepare_item_for_response( $item, $request ) {
 		return rest_ensure_response(
 			array(
@@ -56,6 +59,7 @@ class Events_Controller extends WP_REST_Controller {
 		);
 	}
 
+	#[\Override]
 	public function get_item_schema() {
 		return array(
 			'$schema'    => 'http://json-schema.org/draft-04/schema#',

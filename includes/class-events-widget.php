@@ -15,6 +15,7 @@ class Events_Widget extends WP_Widget {
 		parent::__construct( 'events_widget', __( 'Upcoming Events', 'events' ) );
 	}
 
+	#[\Override]
 	public function widget( $args, $instance ) {
 		$this->cache_key = 'events_widget_' . $this->number;
 		$this->limit     = isset( $instance['limit'] ) ? (int) $instance['limit'] : 5;

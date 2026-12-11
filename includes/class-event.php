@@ -6,8 +6,8 @@ use InvalidArgumentException;
 
 class Event {
 
-	const SLUG     = 'event';
-	const SUPPORTS = array( 'title', 'editor', 'author', 'thumbnail' );
+	public const string SLUG    = 'event';
+	public const array SUPPORTS = array( 'title', 'editor', 'author', 'thumbnail' );
 
 	private $title;
 	private $slug;
