@@ -3,20 +3,15 @@ namespace Events;
 
 class Events_Plugin {
 
-	public $settings;
-	private $repository;
-	private $renderer;
-	private $logger;
-	private $cache_enabled;
-	private $debug;
+	public Settings $settings;
 
-	public function __construct( $repository, $renderer, $logger = null, $cache_enabled = true, $debug = false ) {
-		$this->repository    = $repository;
-		$this->renderer      = $renderer;
-		$this->logger        = $logger;
-		$this->cache_enabled = $cache_enabled;
-		$this->debug         = $debug;
-
+	public function __construct(
+		private Event_Repository $repository,
+		private Event_Renderer $renderer,
+		private ?Logger $logger = null,
+		private bool $cache_enabled = true,
+		private bool $debug = false,
+	) {
 		add_action( 'init', array( $this, 'register_post_type' ) );
 		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
 		add_filter( 'the_content', array( $this, 'append_event_details' ) );

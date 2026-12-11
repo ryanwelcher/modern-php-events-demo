@@ -3,15 +3,11 @@ namespace Events;
 
 class Events_Shortcode {
 
-	private $repository;
-	private $renderer;
-	private $settings;
-
-	public function __construct( $repository, $renderer, $settings ) {
-		$this->repository = $repository;
-		$this->renderer   = $renderer;
-		$this->settings   = $settings;
-
+	public function __construct(
+		private Event_Repository $repository,
+		private Event_Renderer $renderer,
+		private Settings $settings,
+	) {
 		add_shortcode( 'all_events', array( $this, 'render' ) );
 	}
 

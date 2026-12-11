@@ -3,11 +3,9 @@ namespace Events;
 
 class Settings_Page {
 
-	private $settings;
-
-	public function __construct( $settings ) {
-		$this->settings = $settings;
-
+	public function __construct(
+		private Settings $settings,
+	) {
 		add_action( 'init', array( $this, 'register' ) );
 		add_action( 'admin_menu', array( $this, 'add_page' ) );
 	}

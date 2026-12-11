@@ -9,7 +9,6 @@ class Event {
 	const SLUG     = 'event';
 	const SUPPORTS = array( 'title', 'editor', 'author', 'thumbnail' );
 
-	private $id;
 	private $title;
 	private $slug;
 	private $status;
@@ -18,9 +17,9 @@ class Event {
 	private $end_date;
 	private $summary;
 
-	public function __construct( $id ) {
-		$this->id = $id;
-	}
+	public function __construct(
+		private int $id,
+	) {}
 
 	public function get_id() {
 		return $this->id;

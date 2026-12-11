@@ -6,12 +6,11 @@ use WP_REST_Server;
 
 class Events_Controller extends WP_REST_Controller {
 
-	private $repository;
-
-	public function __construct( $repository ) {
-		$this->namespace  = 'events/v1';
-		$this->rest_base  = 'events';
-		$this->repository = $repository;
+	public function __construct(
+		private Event_Repository $repository,
+	) {
+		$this->namespace = 'events/v1';
+		$this->rest_base = 'events';
 	}
 
 	public function register_routes() {
