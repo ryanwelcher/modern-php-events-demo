@@ -42,15 +42,15 @@ class WP_Event_Repository implements Event_Repository {
 	}
 
 	private function to_event( WP_Post $post ) {
-		$event = new Event( $post->ID );
-		$event->set_title( get_the_title( $post ) );
-		$event->set_slug( $post->post_name );
+		$event        = new Event( $post->ID );
+		$event->title = get_the_title( $post );
+		$event->slug  = $post->post_name;
 		// Bad data from before the enum existed falls back instead of breaking the page.
-		$event->set_status( EventStatus::tryFrom( get_post_meta( $post->ID, '_event_status', true ) ) ?? EventStatus::Upcoming );
-		$event->set_capacity( max( 1, (int) get_post_meta( $post->ID, '_event_capacity', true ) ) );
-		$event->set_start_date( new DateTimeImmutable( get_post_meta( $post->ID, '_event_start', true ) ?: 'now' ) );
-		$event->set_end_date( new DateTimeImmutable( get_post_meta( $post->ID, '_event_end', true ) ?: 'now' ) );
-		$event->set_summary( get_post_meta( $post->ID, '_event_summary', true ) );
+		$event->status     = EventStatus::tryFrom( get_post_meta( $post->ID, '_event_status', true ) ) ?? EventStatus::Upcoming;
+		$event->capacity   = max( 1, (int) get_post_meta( $post->ID, '_event_capacity', true ) );
+		$event->start_date = new DateTimeImmutable( get_post_meta( $post->ID, '_event_start', true ) ?: 'now' );
+		$event->end_date   = new DateTimeImmutable( get_post_meta( $post->ID, '_event_end', true ) ?: 'now' );
+		$event->summary    = (string) get_post_meta( $post->ID, '_event_summary', true );
 
 		return $event;
 	}

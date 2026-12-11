@@ -50,11 +50,12 @@ class Events_Controller extends WP_REST_Controller {
 	public function prepare_item_for_response( $item, $request ) {
 		return rest_ensure_response(
 			array(
-				'id'       => $item->get_id(),
-				'title'    => $item->get_title(),
-				'status'   => $item->get_status()->value,
-				'capacity' => $item->get_capacity(),
-				'start'    => $item->get_start_date()->format( DATE_ATOM ),
+				'id'       => $item->id,
+				'title'    => $item->title,
+				'status'   => $item->status->value,
+				'capacity' => $item->capacity,
+				'start'    => $item->start_date->format( DATE_ATOM ),
+				'is_past'  => $item->is_past,
 			)
 		);
 	}
@@ -73,6 +74,7 @@ class Events_Controller extends WP_REST_Controller {
 					'enum' => EventStatus::values(),
 				),
 				'capacity' => array( 'type' => 'integer' ),
+				'is_past'  => array( 'type' => 'boolean' ),
 				'start'    => array(
 					'type'   => 'string',
 					'format' => 'date-time',

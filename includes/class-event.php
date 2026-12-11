@@ -9,82 +9,32 @@ class Event {
 	public const string SLUG    = 'event';
 	public const array SUPPORTS = array( 'title', 'editor', 'author', 'thumbnail' );
 
-	private $title;
-	private $slug;
-	private $status;
-	private $capacity;
-	private $start_date;
-	private $end_date;
-	private $summary;
+	public string $title       = '';
+	public EventStatus $status = EventStatus::Upcoming;
+	public string $summary     = '';
+	public DateTimeImmutable $start_date;
+	public DateTimeImmutable $end_date;
+
+	public int $capacity = 1 {
+		set( int $value ) {
+			if ( $value < 1 ) {
+				throw new InvalidArgumentException( 'Capacity must be positive.' );
+			}
+			$this->capacity = $value;
+		}
+	}
+
+	public string $slug = '' {
+		set => sanitize_title( $value );
+	}
+
+	// Virtual property: no backing store, computed on read.
+	public bool $is_past {
+		get => $this->end_date < new DateTimeImmutable();
+	}
 
 	public function __construct(
-		private int $id,
+		// Readable anywhere, writable only inside the class.
+		public private(set) int $id,
 	) {}
-
-	public function get_id() {
-		return $this->id;
-	}
-
-	public function get_title() {
-		return $this->title;
-	}
-
-	public function set_title( $title ) {
-		$this->title = $title;
-	}
-
-	public function get_slug() {
-		return $this->slug;
-	}
-
-	public function set_slug( $slug ) {
-		$this->slug = sanitize_title( $slug );
-	}
-
-	public function get_status() {
-		return $this->status;
-	}
-
-	public function set_status( EventStatus $status ) {
-		$this->status = $status;
-	}
-
-	public function get_capacity() {
-		return $this->capacity;
-	}
-
-	public function set_capacity( $capacity ) {
-		if ( $capacity < 1 ) {
-			throw new InvalidArgumentException( 'Capacity must be positive.' );
-		}
-		$this->capacity = $capacity;
-	}
-
-	public function get_start_date() {
-		return $this->start_date;
-	}
-
-	public function set_start_date( DateTimeImmutable $start_date ) {
-		$this->start_date = $start_date;
-	}
-
-	public function get_end_date() {
-		return $this->end_date;
-	}
-
-	public function set_end_date( DateTimeImmutable $end_date ) {
-		$this->end_date = $end_date;
-	}
-
-	public function get_summary() {
-		return $this->summary;
-	}
-
-	public function set_summary( $summary ) {
-		$this->summary = $summary;
-	}
-
-	public function is_past() {
-		return $this->end_date < new DateTimeImmutable();
-	}
 }

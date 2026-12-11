@@ -13,10 +13,10 @@ class Template_Renderer implements Event_Renderer {
 		foreach ( $events as $event ) {
 			$html .= sprintf(
 				'<li><a href="%1$s">%2$s</a> <span class="events-meta">%3$s · %4$s</span></li>',
-				esc_url( get_permalink( $event->get_id() ) ),
-				esc_html( $event->get_title() ),
-				esc_html( $event->get_start_date()->format( $settings->date_format ) ),
-				esc_html( $event->get_status()->label() )
+				esc_url( get_permalink( $event->id ) ),
+				esc_html( $event->title ),
+				esc_html( $event->start_date->format( $settings->date_format ) ),
+				esc_html( $event->status->label() )
 			);
 		}
 
@@ -26,13 +26,13 @@ class Template_Renderer implements Event_Renderer {
 	public function render_details( $event, $author_name, $settings ) {
 		return sprintf(
 			'<div class="event-details"><p>%1$s</p><ul><li>%2$s: %3$s</li><li>%4$s: %5$s</li><li>%6$s: %7$d</li><li>%8$s: %9$s</li></ul></div>',
-			esc_html( $event->get_summary() ),
+			esc_html( $event->summary ),
 			esc_html__( 'Status', 'events' ),
-			esc_html( $event->get_status()->label() ),
+			esc_html( $event->status->label() ),
 			esc_html__( 'Starts', 'events' ),
-			esc_html( $event->get_start_date()->format( $settings->date_format ) ),
+			esc_html( $event->start_date->format( $settings->date_format ) ),
 			esc_html__( 'Capacity', 'events' ),
-			$event->get_capacity(),
+			$event->capacity,
 			esc_html__( 'Posted by', 'events' ),
 			esc_html( $author_name )
 		);

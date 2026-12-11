@@ -3,7 +3,7 @@ namespace Events;
 
 class Events_Plugin {
 
-	public Settings $settings;
+	public private(set) Settings $settings;
 
 	public function __construct(
 		private Event_Repository $repository = new WP_Event_Repository(),
