@@ -19,6 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/includes/interface-logger.php';
 require_once __DIR__ . '/includes/interface-event-repository.php';
 require_once __DIR__ . '/includes/interface-event-renderer.php';
+require_once __DIR__ . '/includes/enum-event-status.php';
 require_once __DIR__ . '/includes/class-event.php';
 require_once __DIR__ . '/includes/class-settings.php';
 require_once __DIR__ . '/includes/class-wp-event-repository.php';

@@ -49,7 +49,7 @@ class Events_Controller extends WP_REST_Controller {
 			array(
 				'id'       => $item->get_id(),
 				'title'    => $item->get_title(),
-				'status'   => $item->get_status(),
+				'status'   => $item->get_status()->value,
 				'capacity' => $item->get_capacity(),
 				'start'    => $item->get_start_date()->format( DATE_ATOM ),
 			)
@@ -66,7 +66,7 @@ class Events_Controller extends WP_REST_Controller {
 				'title'    => array( 'type' => 'string' ),
 				'status'   => array(
 					'type' => 'string',
-					'enum' => array( 'upcoming', 'live', 'past' ),
+					'enum' => EventStatus::values(),
 				),
 				'capacity' => array( 'type' => 'integer' ),
 				'start'    => array(

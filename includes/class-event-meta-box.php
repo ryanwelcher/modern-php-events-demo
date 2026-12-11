@@ -19,9 +19,11 @@ class Event_Meta_Box {
 		<p>
 			<label for="event_status"><?php esc_html_e( 'Status', 'events' ); ?></label>
 			<select name="event_status" id="event_status">
-				<option value="upcoming" <?php selected( $status, 'upcoming' ); ?>>Upcoming</option>
-				<option value="live" <?php selected( $status, 'live' ); ?>>Happening now</option>
-				<option value="past" <?php selected( $status, 'past' ); ?>>Past</option>
+				<?php foreach ( EventStatus::cases() as $case ) : ?>
+					<option value="<?php echo esc_attr( $case->value ); ?>" <?php selected( $status, $case->value ); ?>>
+						<?php echo esc_html( $case->label() ); ?>
+					</option>
+				<?php endforeach; ?>
 			</select>
 		</p>
 		<p>
@@ -52,7 +54,9 @@ class Event_Meta_Box {
 			return;
 		}
 
-		update_post_meta( $post_id, '_event_status', sanitize_text_field( wp_unslash( $_POST['event_status'] ?? '' ) ) );
+		// Invalid input is null, not a bug.
+		$status = EventStatus::tryFrom( sanitize_text_field( wp_unslash( $_POST['event_status'] ?? '' ) ) ) ?? EventStatus::Upcoming;
+		update_post_meta( $post_id, '_event_status', $status->value );
 		update_post_meta( $post_id, '_event_capacity', absint( $_POST['event_capacity'] ?? 0 ) );
 		update_post_meta( $post_id, '_event_start', sanitize_text_field( wp_unslash( $_POST['event_start'] ?? '' ) ) );
 		update_post_meta( $post_id, '_event_end', sanitize_text_field( wp_unslash( $_POST['event_end'] ?? '' ) ) );

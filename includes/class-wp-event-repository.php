@@ -20,7 +20,7 @@ class WP_Event_Repository implements Event_Repository {
 			$args['meta_query'] = array(
 				array(
 					'key'     => '_event_status',
-					'value'   => 'past',
+					'value'   => EventStatus::Past->value,
 					'compare' => '!=',
 				),
 			);
@@ -45,7 +45,8 @@ class WP_Event_Repository implements Event_Repository {
 		$event = new Event( $post->ID );
 		$event->set_title( get_the_title( $post ) );
 		$event->set_slug( $post->post_name );
-		$event->set_status( get_post_meta( $post->ID, '_event_status', true ) );
+		// Bad data from before the enum existed falls back instead of breaking the page.
+		$event->set_status( EventStatus::tryFrom( get_post_meta( $post->ID, '_event_status', true ) ) ?? EventStatus::Upcoming );
 		$event->set_capacity( max( 1, (int) get_post_meta( $post->ID, '_event_capacity', true ) ) );
 		$event->set_start_date( new DateTimeImmutable( get_post_meta( $post->ID, '_event_start', true ) ?: 'now' ) );
 		$event->set_end_date( new DateTimeImmutable( get_post_meta( $post->ID, '_event_end', true ) ?: 'now' ) );

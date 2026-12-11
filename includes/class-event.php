@@ -45,7 +45,7 @@ class Event {
 		return $this->status;
 	}
 
-	public function set_status( $status ) {
+	public function set_status( EventStatus $status ) {
 		$this->status = $status;
 	}
 
