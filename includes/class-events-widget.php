@@ -6,12 +6,16 @@ use WP_Widget;
 
 class Events_Widget extends WP_Widget {
 
+	// Same fix here, even though it never warned. You get types for free.
+	private string $cache_key = '';
+	private int $limit        = 5;
+	private ?WP_Query $query  = null;
+
 	public function __construct() {
 		parent::__construct( 'events_widget', __( 'Upcoming Events', 'events' ) );
 	}
 
 	public function widget( $args, $instance ) {
-		// None of these are declared either. WP_Widget allows it, so no warning.
 		$this->cache_key = 'events_widget_' . $this->number;
 		$this->limit     = isset( $instance['limit'] ) ? (int) $instance['limit'] : 5;
 		$this->query     = new WP_Query(

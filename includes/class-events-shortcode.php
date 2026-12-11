@@ -3,6 +3,8 @@ namespace Events;
 
 class Events_Shortcode {
 
+	private int $last_count = 0;
+
 	public function __construct(
 		private Event_Repository $repository,
 		private Event_Renderer $renderer,
@@ -19,7 +21,6 @@ class Events_Shortcode {
 
 		$events = $this->repository->upcoming( $per_page, $this->settings->show_past );
 
-		// Never declared anywhere.
 		$this->last_count = count( $events );
 
 		return $this->renderer->render_list( $events, $this->settings ) . $this->render_count();
