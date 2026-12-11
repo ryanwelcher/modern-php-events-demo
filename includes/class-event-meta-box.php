@@ -61,8 +61,12 @@ class Event_Meta_Box {
 		update_post_meta( $post_id, '_event_start', sanitize_text_field( wp_unslash( $_POST['event_start'] ?? '' ) ) );
 		update_post_meta( $post_id, '_event_end', sanitize_text_field( wp_unslash( $_POST['event_end'] ?? '' ) ) );
 
-		// The onion. Execution order is inside-out.
-		$summary = mb_substr( trim( wp_strip_all_tags( html_entity_decode( wp_unslash( $_POST['event_summary'] ?? '' ) ) ) ), 0, 500 );
+		// Reads top to bottom, in the order it runs.
+		$summary = wp_unslash( $_POST['event_summary'] ?? '' )
+			|> html_entity_decode( ... )
+			|> wp_strip_all_tags( ... )
+			|> trim( ... )
+			|> ( fn( $s ) => mb_substr( $s, 0, 500 ) );
 		update_post_meta( $post_id, '_event_summary', $summary );
 	}
 }

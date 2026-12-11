@@ -4,7 +4,7 @@
  * Description:       Demo plugin for the talk "10 Modern PHP Solutions to WordPress Problems". Each git tag is one stage of the talk.
  * Version:           0.1.0
  * Requires at least: 6.5
- * Requires PHP:      8.4
+ * Requires PHP:      8.5
  * Author:            Ryan Welcher
  * License:           GPL-2.0-or-later
  * Text Domain:       events
