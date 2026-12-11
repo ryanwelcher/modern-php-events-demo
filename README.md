@@ -27,7 +27,7 @@ This is a teaching plugin. It's fine on a local or test site, but don't put it o
 Two stages show problems on purpose:
 
 * **Up to `06-readonly`**, the `/all-events/` page shows a "Creation of dynamic property" deprecation notice on PHP 8.2 and newer. `07-dynamic-props` fixes it.
-* **`08-override-fatal`** stops the whole site with a fatal error as soon as the plugin loads. That's the point of the stage. `09-override-fixed` fixes it.
+* **`08-override-fatal`** stops the whole site with a fatal error as soon as the plugin loads. That's the point of the stage. `09-override-fixed` fixes it. Playground can't start with this stage checked out, because activating the plugin fails, so start on another stage and switch to `08-override-fatal` while it's running.
 
 The REST endpoint at `/wp-json/events/v1/events` returns a 405 error until `09-override-fixed`, because of the typo that `#[\Override]` catches.
 
